@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldverse"
+version = "0.1.0"
+description = "WorldVerse: Bidirectional and Autoregressive World Model Inference"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.8",
+    "torchvision>=0.23",
+    "triton>=3.4",
+    "lightvae @ git+https://github.com/ModelTC/LightVAE.git@4359cdfac1a27c22e21f57bb92802b18f8d98f70",
+    "huggingface_hub>=0.34",
+    "transformers>=4.40.0",
+    "tokenizers",
+    "safetensors",
+    "einops",
+    "numpy<2",
+    "pillow",
+    "omegaconf",
+    "imageio",
+    "imageio[ffmpeg]",
+    "tqdm",
+    "ftfy",
+    "sentencepiece",
+    "protobuf",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+sage = [
+    # Includes the SM90 attention fix missing from the v2.2.0 tag.
+    "sageattention @ git+https://github.com/thu-ml/SageAttention.git@d9704247a5139ab4c03bf7fc6b35cc0e2cbb5ea4",
+]
+gs = [
+    "gsplat>=1.5.0",
+    "spz @ git+https://github.com/nianticlabs/spz.git",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["./"]
+include = ["worldverse", "worldverse.*"]

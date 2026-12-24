@@ -1,14 +1,15 @@
 <div align="center">
 
-<h1>WorldVerse</h1>
-
-<h3>Any Views To Compose, One World To Traverse</h3>
+<h1>
+  <img src="docs/worldverse-title.svg" alt="WorldVerse" height="38"><br>
+  <sup>Any Views To Compose, One World To Traverse</sup>
+</h1>
 
 <p>
   <a href="https://world-verse.github.io/"><img height="18" src="https://img.shields.io/badge/Project_Page-WorldVerse-2f80ed?style=for-the-badge&amp;logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMzUxLjkgMjgwbC0xOTAuOSAwYzIuOSA2NC41IDE3LjIgMTIzLjkgMzcuNSAxNjcuNCAxMS40IDI0LjUgMjMuNyA0MS44IDM1LjEgNTIuNCAxMS4yIDEwLjUgMTguOSAxMi4yIDIyLjkgMTIuMnMxMS43LTEuNyAyMi45LTEyLjJjMTEuNC0xMC42IDIzLjctMjggMzUuMS01Mi40IDIwLjMtNDMuNSAzNC42LTEwMi45IDM3LjUtMTY3LjR6TTE2MC45IDIzMmwxOTAuOSAwQzM0OSAxNjcuNSAzMzQuNyAxMDguMSAzMTQuNCA2NC42IDMwMyA0MC4yIDI5MC43IDIyLjggMjc5LjMgMTIuMiAyNjguMSAxLjcgMjYwLjQgMCAyNTYuNCAwcy0xMS43IDEuNy0yMi45IDEyLjJjLTExLjQgMTAuNi0yMy43IDI4LTM1LjEgNTIuNC0yMC4zIDQzLjUtMzQuNiAxMDIuOS0zNy41IDE2Ny40em0tNDggMEMxMTYuNCAxNDYuNCAxMzguNSA2Ni45IDE3MC44IDE0LjcgNzguNyA0Ny4zIDEwLjkgMTMxLjIgMS41IDIzMmwxMTEuNCAwek0xLjUgMjgwYzkuNCAxMDAuOCA3Ny4yIDE4NC43IDE2OS4zIDIxNy4zLTMyLjMtNTIuMi01NC40LTEzMS43LTU3LjktMjE3LjNMMS41IDI4MHptMzk4LjQgMGMtMy41IDg1LjYtMjUuNiAxNjUuMS01Ny45IDIxNy4zIDkyLjEtMzIuNyAxNTkuOS0xMTYuNSAxNjkuMy0yMTcuM2wtMTExLjQgMHptMTExLjQtNDhDNTAxLjkgMTMxLjIgNDM0LjEgNDcuMyAzNDIgMTQuNyAzNzQuMyA2Ni45IDM5Ni40IDE0Ni40IDM5OS45IDIzMmwxMTEuNCAweiIvPjwvc3ZnPg%3D%3D" alt="Project Page"></a>
   <a href="https://world-verse.github.io/assets/WorldVerse.pdf"><img height="18" src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper (PDF)"></a>
-  <img height="18" src="https://img.shields.io/badge/Hugging_Face-Coming_Soon-f3b344?style=for-the-badge&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face Coming Soon">
-  <img height="18" src="https://img.shields.io/badge/ModelScope-Coming_Soon-624aff?style=for-the-badge&amp;logo=modelscope&amp;logoColor=white" alt="ModelScope Coming Soon">
+  <a href="https://huggingface.co/Yuppie1204/WorldVerse"><img height="18" src="https://img.shields.io/badge/Hugging_Face-WorldVerse-f3b344?style=for-the-badge&amp;logo=huggingface&amp;logoColor=white" alt="Hugging Face"></a>
+  <a href="https://modelscope.cn/models/Yuppie1204/WorldVerse"><img height="18" src="https://img.shields.io/badge/ModelScope-WorldVerse-624aff?style=for-the-badge&amp;logo=modelscope&amp;logoColor=white" alt="ModelScope"></a>
   <a href="https://www.bilibili.com/video/BV1puUXzoEcJ"><img height="18" src="https://img.shields.io/badge/Video-BiliBili-00A1D6?style=for-the-badge&amp;logo=bilibili&amp;logoColor=white" alt="Video on BiliBili"></a>
   <a href="https://youtu.be/TS6JEPuj6jw"><img height="18" src="https://img.shields.io/badge/Video-YouTube-FF0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white" alt="Video on YouTube"></a>
 </p>
@@ -37,8 +38,8 @@ https://github.com/user-attachments/assets/04c76be6-acb3-4242-abe3-f13b3ba1ac1c
 ## Updates & Roadmap
 
 - [x] **[2026-12-24]** We released the [paper](https://world-verse.github.io/assets/WorldVerse.pdf) and the project video on [BiliBili](https://www.bilibili.com/video/BV1puUXzoEcJ) and [YouTube](https://youtu.be/TS6JEPuj6jw).
-- [ ] Release the **WorldVerse** and **WorldVerse-AR** checkpoints on Hugging Face and ModelScope.
-- [ ] Open-source the inference code for both models.
+- [x] **[2026-12-25]** Release the **WorldVerse** and **WorldVerse-AR** checkpoints on Hugging Face and ModelScope. Open-source the inference code for both models.
+- [ ] Add low-VRAM inference for single- and multi-GPU setups.
 - [ ] Open-source the interactive 3D WebUI for scene inspection, camera trajectory design, and interactive generation.
 
 ## Method
@@ -54,16 +55,164 @@ https://github.com/user-attachments/assets/04c76be6-acb3-4242-abe3-f13b3ba1ac1c
 - **Center (Rendering Guidance):** A lightweight control branch encodes target-view RGB, depth, and opacity rendered from point clouds or 3DGS under a unified 3DGS interface, along with target Plücker rays and an optional keep mask.
 - **Right (WorldVerse):** DiT blocks apply joint attention over frame-wise reference and target latents, injecting Plücker rays into query/key inputs and encoding pose ranks via **RankRoPE**.
 
+## Installation
+
+WorldVerse requires Python 3.10+ and PyTorch 2.8+. Choose a [PyTorch build](https://pytorch.org/get-started/previous-versions/) that matches your GPU.
+
+```bash
+git clone https://github.com/YuxueYang1204/WorldVerse.git
+cd WorldVerse
+
+conda create -n worldverse python=3.11 -y
+conda activate worldverse
+
+pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu126
+pip install -e .
+```
+
+### SageAttention (recommended)
+
+Both models use [SageAttention](https://github.com/thu-ml/SageAttention/tree/d9704247a5139ab4c03bf7fc6b35cc0e2cbb5ea4) by default. The pinned revision fixes incorrect outputs on SM90 GPUs. Building it requires a compatible CUDA toolkit with `nvcc` and a C++ compiler.
+
+```bash
+pip install "setuptools>=77" wheel packaging ninja
+pip install -e ".[sage]" --no-build-isolation
+```
+
+If you skip this step or the build fails, append `--attn-backend sdpa` to any inference command. On GPUs without rowwise FP8 support (such as A100/A800), also pass `--no-fp8-dit`. See the [acceleration guide](docs/ACCELERATION.md) for details.
+
+### Optional 3D Gaussian rendering
+
+Install `gsplat` and the [Niantic SPZ bindings](https://github.com/nianticlabs/spz/tree/main/src/python) for scenes with `geometry.spz`. Camera-only and pre-rendered inputs can skip this step.
+
+```bash
+pip install -e ".[gs]"
+
+# Pre-compile the gsplat CUDA extension once on the GPU host before multi-GPU runs.
+python -c "from gsplat.cuda._backend import _C; assert _C is not None"
+```
+
+## Model Weights
+
+| Model | Generation | Config | Hugging Face | ModelScope |
+| --- | --- | --- | :---: | :---: |
+| **WorldVerse** | Bidirectional · 35 steps, CFG 5 | [worldverse.yaml](configs/worldverse.yaml) | [![Download WorldVerse from Hugging Face](https://img.shields.io/badge/Hugging_Face-Download-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/Yuppie1204/WorldVerse) | [![Download WorldVerse from ModelScope](https://img.shields.io/badge/ModelScope-Download-624AFF?logo=modelscope&logoColor=white)](https://modelscope.cn/models/Yuppie1204/WorldVerse) |
+| **WorldVerse-AR** | 4-step streaming · no CFG | [worldverse_ar.yaml](configs/worldverse_ar.yaml) | [![Download WorldVerse-AR from Hugging Face](https://img.shields.io/badge/Hugging_Face-Download-FFD21E?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/Yuppie1204/WorldVerse-AR) | [![Download WorldVerse-AR from ModelScope](https://img.shields.io/badge/ModelScope-Download-624AFF?logo=modelscope&logoColor=white)](https://modelscope.cn/models/Yuppie1204/WorldVerse-AR) |
+
+Both models use the shared LightVAE Lite decoder by default. Download its weights once from the repository root:
+
+```bash
+hf download lightx2v/LightVAE lightvae-lite-wan21-decoder.safetensors --local-dir ./models/LightVAE
+```
+
+Each checkpoint includes the denoiser, text and image encoders, tokenizer, and original VAE. Download from either platform (use `CHECKPOINT` to override the default model directory):
+
+<details open>
+<summary><strong>Hugging Face</strong></summary>
+
+```bash
+# WorldVerse
+hf download Yuppie1204/WorldVerse --local-dir ./models/WorldVerse
+
+# WorldVerse-AR
+hf download Yuppie1204/WorldVerse-AR --local-dir ./models/WorldVerse-AR
+```
+
+</details>
+
+<details>
+<summary><strong>ModelScope</strong></summary>
+
+```bash
+pip install modelscope
+
+# WorldVerse
+modelscope download --model Yuppie1204/WorldVerse --local_dir ./models/WorldVerse
+
+# WorldVerse-AR
+modelscope download --model Yuppie1204/WorldVerse-AR --local_dir ./models/WorldVerse-AR
+```
+
+</details>
+
+## Inference
+
+### Quick start
+
+Download the prepared sample [input packages](docs/INPUT_FORMAT.md) into `examples/` by the commands below from the repository root:
+
+```bash
+hf download Yuppie1204/WorldVerse-Examples --repo-type dataset --local-dir ./examples
+```
+
+The commands use 8 GPUs with [default acceleration](docs/ACCELERATION.md). Common adjustments:
+
+- **Single GPU** — Set `NUM_GPUS=1` to enable CPU offload (a dedicated low-VRAM mode is planned).
+- **CPU check** — Set `NUM_GPUS=1` and append `--check-only` to validate the package and checkpoint without running inference.
+- **Custom scenes** — Prepare your own directory following the [input package format](docs/INPUT_FORMAT.md).
+
+#### 1. Multi-step bidirectional generation
+
+**Midnight Drive** · 3D prior · [One View → Continuous Trajectory](https://world-verse.github.io/?case=c04#continuous)
+
+Start from a single image of a parked yellow sports car and follow a continuous camera path through the street.
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/car_trajectory OUTPUT_DIR=./outputs/car_trajectory \
+  bash scripts/run.sh --width 832 --height 480 --fps 24 --seed 0
+```
+
+<details>
+<summary><strong>More examples · Object orbit and pre-rendered point clouds</strong></summary>
+
+**Two-Handled Vase** · 3D prior · [One View → Arbitrary Views](https://world-verse.github.io/?case=orb1#angles)
+
+The first target view matches the input pose; the remaining 48 discrete views cover six angles at each of eight elevations.
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/vase_orbit OUTPUT_DIR=./outputs/vase_orbit \
+  bash scripts/run.sh --width 832 --height 480 --fps 12 --seed 0
+```
+
+**Tiger · COLMAP points** · Pre-rendered · [Sparse-View 3DGS → Rendering Enhancement](https://world-verse.github.io/?case=colmap#priors)
+
+Generate 40 target views from three input images and pre-rendered COLMAP points (`rendering.npy`).
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/tiger_colmap_points OUTPUT_DIR=./outputs/tiger_colmap_points \
+  bash scripts/run.sh --width 832 --height 480 --fps 10 --seed 0
+```
+
+</details>
+
+#### 2. 4-step streaming
+
+**Classroom** · 3D prior · [Anchor-Guided → Long-Horizon Exploration](https://world-verse.github.io/#long)
+
+Stream a 402-frame loop back to the starting pose using four original images and four [generated anchors](https://world-verse.github.io/#classroom) (the first original image supplies the initial frame; the other seven serve as references).
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/classroom_one_loop_ar OUTPUT_DIR=./outputs/classroom_one_loop_ar \
+  bash scripts/run_ar.sh --width 1280 --height 720 --fps 12 --seed 0
+```
+
+### Outputs
+
+In `OUTPUT_DIR`, `prediction.mp4` stores the generated video and `run_info.json` records the mode, sampling settings, resolution, attention backend, and acceleration options.
+
+- Pass `--save-images` to also export individual PNG frames into `images/`.
+- For scenes with `geometry.spz` or `rendering.npy`, `rendering_vs_generation.mp4` places the rendering on the left and the generated video on the right (pass `--no-comparison` to skip it).
+
 ## Citation
 
 If you find WorldVerse helpful for your research, please consider citing our work:
 
 ```bibtex
 @article{yang2026worldverse,
-  title={{WorldVerse}: Any Views To Compose, One World To Traverse},
-  author={Yang, Yuxue and Cao, Chenjie and Zhang, Yisu and Zuo, Xuhui and Yin, Yuyang and Wu, Junta and Fan, Lue and Guo, Chunchao and Wang, Tengfei and Zhang, Zhaoxiang},
-  journal={arXiv preprint arXiv:2612.xxxxx},
-  year={2026}
+  title     = {{WorldVerse: Any Views To Compose, One World To Traverse}},
+  author    = {Yang, Yuxue and Cao, Chenjie and Zhang, Yisu and Zuo, Xuhui and Yin, Yuyang and Wu, Junta and Fan, Lue and Guo, Chunchao and Wang, Tengfei and Zhang, Zhaoxiang},
+  journal   = {arXiv preprint arXiv:2612.39578},
+  year      = {2026}
 }
 ```
 

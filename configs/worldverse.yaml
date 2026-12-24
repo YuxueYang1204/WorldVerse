@@ -1,0 +1,22 @@
+# Model architecture and component paths come from config.json.
+mode: bidirectional
+checkpoint: ./models/WorldVerse
+
+render_opacity_threshold: 0.5
+vae_frame_batch_size: 1
+
+width: 832
+height: 480
+seed: 0
+fps: 8
+num_inference_steps: 35
+cfg_scale: 5.0
+shift: 5.0
+
+# Inference acceleration. Fusion kernels activate automatically on supported setups.
+attn_backend: sage
+resident_models: true
+kv_cache: true
+condition_cache: true
+fp8_dit: true
+lightvae_lite: true

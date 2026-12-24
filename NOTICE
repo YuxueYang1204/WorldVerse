@@ -1,0 +1,13 @@
+WorldVerse
+Copyright (c) 2026 CASIA and Tencent.
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party attributions:
+- Base Wan2.1 model implementations, FlowMatchScheduler, and model loading
+  utilities are adapted from ModelScope DiffSynth-Studio
+  (https://github.com/modelscope/DiffSynth-Studio), licensed under the
+  Apache License, Version 2.0.
+- Wan2.1 backbone architecture is based on Wan-Video / Wan2.1
+  (https://github.com/Wan-Video/Wan2.1), licensed under the Apache License,
+  Version 2.0.

@@ -37,8 +37,9 @@ https://github.com/user-attachments/assets/04c76be6-acb3-4242-abe3-f13b3ba1ac1c
 
 ## Updates & Roadmap
 
-- [x] **[2026-12-24]** We released the [paper](https://world-verse.github.io/assets/WorldVerse.pdf) and the project video on [BiliBili](https://www.bilibili.com/video/BV1puUXzoEcJ) and [YouTube](https://youtu.be/TS6JEPuj6jw).
-- [x] **[2026-12-25]** Release the **WorldVerse** and **WorldVerse-AR** checkpoints on Hugging Face and ModelScope. Open-source the inference code for both models.
+- [x] **[2026-12-25]** We released the WorldVerse and WorldVerse-AR checkpoints on [Hugging Face](https://huggingface.co/collections/Yuppie1204/worldverse) and [ModelScope](https://modelscope.cn/collections/Yuppie1204/WorldVerse), together with the inference code.
+- [x] **[2026-12-24]** We released the [paper](https://arxiv.org/abs/2612.39578) and project video on [BiliBili](https://www.bilibili.com/video/BV1puUXzoEcJ) and [YouTube](https://youtu.be/TS6JEPuj6jw).
+- [x] **[2026-12-23]** WorldVerse ranks 🥈 **#2 overall** and 🥇 **#1 among open-source models** on the [Orbia Leaderboard](https://orbia-bench.github.io/#leaderboard)!
 - [ ] Add low-VRAM inference for single- and multi-GPU setups.
 - [ ] Open-source the interactive 3D WebUI for scene inspection, camera trajectory design, and interactive generation.
 

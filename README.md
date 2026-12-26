@@ -40,8 +40,10 @@ https://github.com/user-attachments/assets/04c76be6-acb3-4242-abe3-f13b3ba1ac1c
 - [x] **[2026-12-25]** We released the WorldVerse and WorldVerse-AR checkpoints on [Hugging Face](https://huggingface.co/collections/Yuppie1204/worldverse) and [ModelScope](https://modelscope.cn/collections/Yuppie1204/WorldVerse), together with the inference code.
 - [x] **[2026-12-24]** We released the [paper](https://arxiv.org/abs/2612.39578) and project video on [BiliBili](https://www.bilibili.com/video/BV1puUXzoEcJ) and [YouTube](https://youtu.be/TS6JEPuj6jw).
 - [x] **[2026-12-23]** WorldVerse ranks 🥈 **#2 overall** and 🥇 **#1 among open-source models** on the [Orbia Leaderboard](https://orbia-bench.github.io/#leaderboard)!
-- [ ] Add low-VRAM inference for single- and multi-GPU setups.
-- [ ] Open-source the interactive 3D WebUI for scene inspection, camera trajectory design, and interactive generation.
+- [ ] Release more [ready-to-run examples](https://huggingface.co/datasets/Yuppie1204/WorldVerse-Examples) across different scenes and camera trajectories.
+- [ ] Publish an **inference recipe** for your own data, covering [when to use each model](#choosing-a-model), how to build a 3D prior, and which settings to use for faster inference or lower VRAM usage.
+- [ ] Further accelerate inference and add a low-VRAM mode for single- and multi-GPU setups.
+- [ ] Open-source a user-friendly **3D WebUI** for inspecting scenes, designing camera trajectories, and generating videos interactively.
 
 ## Method
 
@@ -137,6 +139,22 @@ modelscope download --model Yuppie1204/WorldVerse-AR --local_dir ./models/WorldV
 </details>
 
 ## Inference
+
+### Choosing a model
+
+- **WorldVerse (bidirectional)** can both complete missing regions and correct rendering artifacts. Start here when a new viewpoint reveals large gaps in the rendering or unseen surfaces, such as the back of an object.
+- **WorldVerse-AR (4-step)** streams video along a continuous camera path. We recommend it when the 3D prior already covers most of the path and the main task is to reduce rendering artifacts.
+
+For better generation quality on your own data, we recommend building a 3D prior from your input frames with [SplatAnything](https://github.com/zju3dv/SplatAnything).
+
+#### Recommended workflow for long trajectories
+
+1. **Expand the scene with anchor views.** Use bidirectional WorldVerse to generate a few views that fill gaps in the initial reconstruction or extend coverage beyond the input views.
+2. **Rebuild the 3D prior.** Reconstruct the scene from the original frames and generated anchors together using SplatAnything or a similar reconstruction model. Follow the [input format guide](docs/INPUT_FORMAT.md#5-rendering-guidance) to prepare the updated prior.
+3. **Stream the video with WorldVerse-AR.** Use the original frames and anchors as references and the updated 3D prior as guidance. This can help reduce visible artifacts along the trajectory.
+
+> [!TIP]
+> **The entire workflow in just a few clicks.** We’ll open-source an interactive 3D WebUI that brings all three steps together. Just import a few images and choose a camera path. The WebUI will generate the anchor views, reconstruct the scene, and create the final video for you. Please stay tuned, and thank you for your patience!
 
 ### Quick start
 

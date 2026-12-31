@@ -69,7 +69,7 @@ The loader infers the guidance mode from the files present.
 
 ### Camera only
 
-For camera-only scenes (e.g., `venice_camera_only`), omit `geometry.spz`, `rendering.npy`, and `mask.npy`.
+For camera-only scenes (e.g., `shanghai_camera_only`, `peru_camera_only`), omit `geometry.spz`, `rendering.npy`, and `mask.npy`.
 
 ### 3D Gaussians and point clouds (`geometry.spz`)
 

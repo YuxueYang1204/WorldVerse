@@ -1,7 +1,7 @@
 <div align="center">
 
 <h1>
-  <img src="docs/worldverse-title.svg" alt="WorldVerse" height="38"><br>
+  <img src="docs/assets/worldverse-title.svg" alt="WorldVerse" height="38"><br>
   <sup>Any Views To Compose, One World To Traverse</sup>
 </h1>
 
@@ -37,12 +37,11 @@ https://github.com/user-attachments/assets/04c76be6-acb3-4242-abe3-f13b3ba1ac1c
 
 ## Updates & Roadmap
 
-- [x] **[2026-12-25]** We released the WorldVerse and WorldVerse-AR checkpoints on [Hugging Face](https://huggingface.co/collections/Yuppie1204/worldverse) and [ModelScope](https://modelscope.cn/collections/Yuppie1204/WorldVerse), together with the inference code.
-- [x] **[2026-12-24]** We released the [paper](https://arxiv.org/abs/2612.39578) and project video on [BiliBili](https://www.bilibili.com/video/BV1puUXzoEcJ) and [YouTube](https://youtu.be/TS6JEPuj6jw).
+- [x] **[2026-12-31]** We expand [WorldVerse-Examples](https://huggingface.co/datasets/Yuppie1204/WorldVerse-Examples) to 23 ready-to-run scenes and add an [inference recipe](#inference-recipe) covering model selection, recommended workflows, and using fewer denoising steps or target views for faster inference, with qualitative comparisons across demos.
+- [x] **[2026-12-25]** We release the WorldVerse and WorldVerse-AR checkpoints on [Hugging Face](https://huggingface.co/collections/Yuppie1204/worldverse) and [ModelScope](https://modelscope.cn/collections/Yuppie1204/WorldVerse), together with the inference code.
+- [x] **[2026-12-24]** We release the [paper](https://arxiv.org/abs/2612.39578) and project video on [BiliBili](https://www.bilibili.com/video/BV1puUXzoEcJ) and [YouTube](https://youtu.be/TS6JEPuj6jw).
 - [x] **[2026-12-23]** WorldVerse ranks 🥈 **#2 overall** and 🥇 **#1 among open-source models** on the [Orbia Leaderboard](https://orbia-bench.github.io/#leaderboard)!
-- [ ] Release more [ready-to-run examples](https://huggingface.co/datasets/Yuppie1204/WorldVerse-Examples) across different scenes and camera trajectories.
-- [ ] Publish an **inference recipe** for your own data, covering [when to use each model](#choosing-a-model), how to build a 3D prior, and which settings to use for faster inference or lower VRAM usage.
-- [ ] Further accelerate inference and add a low-VRAM mode for single- and multi-GPU setups.
+- [ ] Add a low-VRAM mode for single- and multi-GPU setups.
 - [ ] Open-source a user-friendly **3D WebUI** for inspecting scenes, designing camera trajectories, and generating videos interactively.
 
 ## Method
@@ -140,25 +139,9 @@ modelscope download --model Yuppie1204/WorldVerse-AR --local_dir ./models/WorldV
 
 ## Inference
 
-### Choosing a model
-
-- **WorldVerse (bidirectional)** can both complete missing regions and correct rendering artifacts. Start here when a new viewpoint reveals large gaps in the rendering or unseen surfaces, such as the back of an object.
-- **WorldVerse-AR (4-step)** streams video along a continuous camera path. We recommend it when the 3D prior already covers most of the path and the main task is to reduce rendering artifacts.
-
-For better generation quality on your own data, we recommend building a 3D prior from your input frames with [SplatAnything](https://github.com/zju3dv/SplatAnything).
-
-#### Recommended workflow for long trajectories
-
-1. **Expand the scene with anchor views.** Use bidirectional WorldVerse to generate a few views that fill gaps in the initial reconstruction or extend coverage beyond the input views.
-2. **Rebuild the 3D prior.** Reconstruct the scene from the original frames and generated anchors together using SplatAnything or a similar reconstruction model. Follow the [input format guide](docs/INPUT_FORMAT.md#5-rendering-guidance) to prepare the updated prior.
-3. **Stream the video with WorldVerse-AR.** Use the original frames and anchors as references and the updated 3D prior as guidance. This can help reduce visible artifacts along the trajectory.
-
-> [!TIP]
-> **The entire workflow in just a few clicks.** We’ll open-source an interactive 3D WebUI that brings all three steps together. Just import a few images and choose a camera path. The WebUI will generate the anchor views, reconstruct the scene, and create the final video for you. Please stay tuned, and thank you for your patience!
-
 ### Quick start
 
-Download the prepared sample [input packages](docs/INPUT_FORMAT.md) into `examples/` by the commands below from the repository root:
+Download the prepared sample [input packages](docs/INPUT_FORMAT.md) into `examples/` from the repository root:
 
 ```bash
 hf download Yuppie1204/WorldVerse-Examples --repo-type dataset --local-dir ./examples
@@ -182,25 +165,46 @@ NUM_GPUS=8 INPUT_DIR=./examples/car_trajectory OUTPUT_DIR=./outputs/car_trajecto
 ```
 
 <details>
-<summary><strong>More examples · Object orbit and pre-rendered point clouds</strong></summary>
+<summary><strong>More examples</strong></summary>
 
 **Two-Handled Vase** · 3D prior · [One View → Arbitrary Views](https://world-verse.github.io/?case=orb1#angles)
-
-The first target view matches the input pose; the remaining 48 discrete views cover six angles at each of eight elevations.
 
 ```bash
 NUM_GPUS=8 INPUT_DIR=./examples/vase_orbit OUTPUT_DIR=./outputs/vase_orbit \
   bash scripts/run.sh --width 832 --height 480 --fps 12 --seed 0
 ```
 
+**Koi Street** · 3D prior · [One View → Multi-Route Exploration](https://world-verse.github.io/?case=c06#routes-demo)
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/koi_street_three_routes OUTPUT_DIR=./outputs/koi_street_three_routes \
+  bash scripts/run.sh --width 512 --height 512 --fps 24 --seed 0
+```
+
+**Kitchen Bullet-Time** · 3D prior · [Fixed Views → Arbitrary Views](https://world-verse.github.io/?case=bt6#bullet)
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/kitchen_01_bullet_time OUTPUT_DIR=./outputs/kitchen_01_bullet_time \
+  bash scripts/run.sh --width 832 --height 480 --fps 12 --seed 0
+```
+
+**Shanghai** · Camera-only · [Sparse Views (Camera-Only) → Continuous Trajectory](https://world-verse.github.io/#flights)
+
+```bash
+NUM_GPUS=8 INPUT_DIR=./examples/shanghai_camera_only OUTPUT_DIR=./outputs/shanghai_camera_only \
+  bash scripts/run.sh --width 832 --height 480 --fps 15 --seed 42
+```
+
 **Tiger · COLMAP points** · Pre-rendered · [Sparse-View 3DGS → Rendering Enhancement](https://world-verse.github.io/?case=colmap#priors)
 
-Generate 40 target views from three input images and pre-rendered COLMAP points (`rendering.npy`).
+Uses pre-rendered COLMAP points (`rendering.npy`); `tiger_vggt_omega_points`, `tiger_splat_anything`, and `tiger_optimized_gaussians` share the same cameras via `geometry.spz`.
 
 ```bash
 NUM_GPUS=8 INPUT_DIR=./examples/tiger_colmap_points OUTPUT_DIR=./outputs/tiger_colmap_points \
   bash scripts/run.sh --width 832 --height 480 --fps 10 --seed 0
 ```
+
+See [`Yuppie1204/WorldVerse-Examples`](https://huggingface.co/datasets/Yuppie1204/WorldVerse-Examples) for all 23 packages (with interactive previews and recommended settings).
 
 </details>
 
@@ -221,6 +225,78 @@ In `OUTPUT_DIR`, `prediction.mp4` stores the generated video and `run_info.json`
 
 - Pass `--save-images` to also export individual PNG frames into `images/`.
 - For scenes with `geometry.spz` or `rendering.npy`, `rendering_vs_generation.mp4` places the rendering on the left and the generated video on the right (pass `--no-comparison` to skip it).
+
+### Inference recipe
+
+#### Choosing a model
+
+- **WorldVerse (bidirectional)** completes missing regions and corrects rendering artifacts. Start here when a new viewpoint reveals large gaps in the rendering or unseen surfaces, such as the back of an object.
+- **WorldVerse-AR (4-step)** streams video along a continuous camera path. We recommend it when the 3D prior already covers most of the path and the main task is to reduce rendering artifacts.
+
+#### Recommended workflow for long trajectories
+
+1. **Expand the scene with anchor views.** Use bidirectional WorldVerse to generate a few views that fill gaps in the initial reconstruction or extend coverage beyond the input views.
+2. **Rebuild the 3D prior.** Reconstruct the scene from the original frames and generated anchors together using SplatAnything or a similar reconstruction model. Follow the [input format guide](docs/INPUT_FORMAT.md#5-rendering-guidance) to prepare the updated prior.
+3. **Stream the video with WorldVerse-AR.** Use the original frames and anchors as references and the updated 3D prior as guidance. This can help reduce visible artifacts along the trajectory.
+
+> [!TIP]
+> **The entire workflow in just a few clicks.** We’ll open-source an interactive 3D WebUI that brings all three steps together. Just import a few images and choose a camera path. The WebUI will generate the anchor views, reconstruct the scene, and create the final video for you. Please stay tuned, and thank you for your patience!
+
+#### Tips for custom scenes & faster inference
+
+- **3D priors & camera-only:** For better quality on single-image or few-view inputs, build a 3DGS prior with [SplatAnything](https://github.com/zju3dv/SplatAnything) (recommended), [VGGT-Ω](https://vggt-omega.github.io/), COLMAP, or optimized 3DGS (`geometry.spz` / `rendering.npy`). For camera-only generation without a 3D prior, provide posed reference views covering the scene.
+- **View count & scale:** Keep total views (`reference + target`) at **15 or more** for stable cross-view consistency. Set `units: "meters"` (`divisor = 5.0`) for metric scenes and `units: "arbitrary"` for unscaled reconstructions.
+- **Prompt & seed:** Keep prompts short and literal (or `""`). For minor drift or artifacts, changing `--seed` or adding 1–2 reference/anchor views helps more than editing the prompt.
+- **Fewer bidirectional steps (`--steps`):** Lower `--steps` from `35` to `20`, `15`, or `10` for a **~1.7×–3.3×** speedup without changing other flags (e.g., `bash scripts/run.sh --steps 20 ...`).
+
+<details>
+<summary><strong>Step Comparison: 35 / 20 / 15 / 10 steps across 14 demos (8×H20, default acceleration)</strong></summary>
+
+| Demo | Views | Comparison (`35 / 20 / 15 / 10 steps`) |
+| --- | ---: | --- |
+| `neon_gate_trajectory` | 81 | https://github.com/user-attachments/assets/efa72b4f-16f7-43c7-8358-3c3819db43df |
+| `violet_arcade_trajectory` | 101 | https://github.com/user-attachments/assets/81994d42-3b80-4f7b-99b5-8dd49b716693 |
+| `koi_street_three_routes` | 151 | https://github.com/user-attachments/assets/15478188-23e1-4bd3-8bb4-94b05e6d55ef |
+| `dock_three_routes` | 151 | https://github.com/user-attachments/assets/13ae466c-1403-45a2-99bf-aa2d70c1756d |
+| `garden_trajectory` | 81 | https://github.com/user-attachments/assets/39f445f2-7c7c-4df2-bc04-57d21ebb77b5 |
+| `vase_orbit` | 49 | https://github.com/user-attachments/assets/1cc5e261-f10d-4762-8528-f94455c56eef |
+| `peru_camera_only` | 75 | https://github.com/user-attachments/assets/d04395fa-35c4-4be2-bfd5-bc211ee0f9c9 |
+| `cape_verde_01_camera_only` | 100 | https://github.com/user-attachments/assets/9ea9bee2-d33d-4ad6-9b35-b67021be2e22 |
+| `stromboli_02_camera_only` | 100 | https://github.com/user-attachments/assets/3a77d4d6-a3c8-4356-8648-4f1e5dbf6ef5 |
+| `tiger_colmap_points` | 40 | https://github.com/user-attachments/assets/d7b1f4d2-498d-41b1-94ef-ab1b88e9bf20 |
+| `tiger_vggt_omega_points` | 40 | https://github.com/user-attachments/assets/0cd374de-8f86-49c3-b398-97dc86265c01 |
+| `tiger_splat_anything` | 40 | https://github.com/user-attachments/assets/58387dfa-7509-493d-9fed-7640df6a738e |
+| `tiger_optimized_gaussians` | 40 | https://github.com/user-attachments/assets/d2fb3ff1-b2ae-4d24-ae51-2b0e2ccbc399 |
+| `kitchen_01_bullet_time` | 61 | https://github.com/user-attachments/assets/9c5196fd-ffe0-422a-8733-3258da3e2cab |
+
+</details>
+
+- **Direct sparse-view generation:** With no temporal VAE compression and RankRoPE, put only the target cameras you need in `cameras.npz` (keeping ≥15 total views when possible) to skip transition frames for a **~10×–40×** speedup (combinable with `--steps 20` or `10`).
+
+<details>
+<summary><strong>Sparse-View Comparison: Full Trajectory (35 steps) vs. Direct Sparse Views (35 / 20 / 10 steps, 8×H20)</strong></summary>
+
+Both reference and target counts include `first_frame`.
+
+#### `colonnade_trajectory` — Full (1 ref, 45 targets) vs. 1/2 subsampled (1 ref, 23 targets)
+![colonnade_trajectory sparse comparison](docs/assets/sparse_colonnade_trajectory.png)
+
+#### `neon_gate_trajectory` — Full (1 ref, 81 targets) vs. 1/4 subsampled (1 ref, 21 targets)
+![neon_gate_trajectory sparse comparison](docs/assets/sparse_neon_gate_trajectory.png)
+
+#### `violet_arcade_trajectory` — Full (1 ref, 101 targets) vs. 1/10 subsampled (1 ref, 11 targets)
+![violet_arcade_trajectory sparse comparison](docs/assets/sparse_violet_arcade_trajectory.png)
+
+#### `garden_trajectory` — Full (5 refs, 81 targets) vs. 1/4 subsampled (5 refs, 21 targets)
+![garden_trajectory sparse comparison](docs/assets/sparse_garden_trajectory.png)
+
+#### `peru_camera_only` — Full (3 refs, 75 targets) vs. 1/15 subsampled (3 refs, 5 targets)
+![peru_camera_only sparse comparison](docs/assets/sparse_peru_camera_only.png)
+
+#### `kitchen_01_bullet_time` — Full (4 refs, 61 targets) vs. 1/2 subsampled (4 refs, 31 targets)
+![kitchen_01_bullet_time sparse comparison](docs/assets/sparse_kitchen_01_bullet_time.png)
+
+</details>
 
 ## Citation
 

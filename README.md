@@ -254,20 +254,20 @@ In `OUTPUT_DIR`, `prediction.mp4` stores the generated video and `run_info.json`
 
 | Demo | Views | Comparison (`35 / 20 / 15 / 10 steps`) |
 | --- | ---: | --- |
-| `neon_gate_trajectory` | 81 | https://github.com/user-attachments/assets/b19daf29-c7f1-4ae0-93f7-9d0023774555 |
-| `violet_arcade_trajectory` | 101 | https://github.com/user-attachments/assets/77fc8567-24e9-4ee3-8c78-fde4f58466d8 |
-| `koi_street_three_routes` | 151 | https://github.com/user-attachments/assets/014280ba-ab37-46a7-9179-5ac5ac788cf8 |
-| `dock_three_routes` | 151 | https://github.com/user-attachments/assets/bb8526c3-9889-4c98-9413-e7240a33c38b |
-| `garden_trajectory` | 81 | https://github.com/user-attachments/assets/b56a7005-28c9-42ac-b8a1-36b18a5651d0 |
-| `vase_orbit` | 49 | https://github.com/user-attachments/assets/dc3db6df-4d29-4bfd-8f34-4766fc20f0b9 |
-| `peru_camera_only` | 75 | https://github.com/user-attachments/assets/cb444fcc-a4a3-4f33-842e-428032a49847 |
-| `cape_verde_01_camera_only` | 100 | https://github.com/user-attachments/assets/379b4cc0-ae16-45d9-965b-33cc78e6c626 |
-| `stromboli_02_camera_only` | 100 | https://github.com/user-attachments/assets/bc9454f4-3d98-4328-9fee-4c27f0c11ae3 |
-| `tiger_colmap_points` | 40 | https://github.com/user-attachments/assets/4c19e636-1a0b-4289-864b-748860a55763 |
-| `tiger_vggt_omega_points` | 40 | https://github.com/user-attachments/assets/f8446df5-52f4-4847-9784-c606a0540298 |
-| `tiger_splat_anything` | 40 | https://github.com/user-attachments/assets/827532ee-35bb-4a59-b9a0-2ed4fa6c765b |
-| `tiger_optimized_gaussians` | 40 | https://github.com/user-attachments/assets/1319b5a2-3a1f-49c3-a885-3387ae78e336 |
-| `kitchen_01_bullet_time` | 61 | https://github.com/user-attachments/assets/ca9efb7c-e2ad-411e-b8b0-aa7821803571 |
+| `neon_gate_trajectory` | 81 | https://github.com/user-attachments/assets/f4b15226-72dd-4f2c-8f54-bb3af5664a32 |
+| `violet_arcade_trajectory` | 101 | https://github.com/user-attachments/assets/3c73f71c-ae9e-4698-8080-5a5be2d98e8c |
+| `koi_street_three_routes` | 151 | https://github.com/user-attachments/assets/9663bcd3-1ddc-490f-a875-6a45854c73f5 |
+| `dock_three_routes` | 151 | https://github.com/user-attachments/assets/03306385-bc05-40d5-9251-5af3501a6984 |
+| `garden_trajectory` | 81 | https://github.com/user-attachments/assets/1616af23-a405-440b-974f-e26dc503b95a |
+| `vase_orbit` | 49 | https://github.com/user-attachments/assets/c9ac68d0-0643-42cf-8726-fd3b20dac4d2 |
+| `peru_camera_only` | 75 | https://github.com/user-attachments/assets/18f6df46-6649-427e-a4d4-92383a57e708 |
+| `cape_verde_01_camera_only` | 100 | https://github.com/user-attachments/assets/1df7e06c-f643-406f-96c6-d4652ba84d07 |
+| `stromboli_02_camera_only` | 100 | https://github.com/user-attachments/assets/cefcf6d2-7dea-4315-bc38-f75961a2244d |
+| `tiger_colmap_points` | 40 | https://github.com/user-attachments/assets/c7d08bde-fb2d-4e8a-9173-9dcdb33c7cf1 |
+| `tiger_vggt_omega_points` | 40 | https://github.com/user-attachments/assets/0476ce89-3b50-42a7-8300-19776de4b93b |
+| `tiger_splat_anything` | 40 | https://github.com/user-attachments/assets/3eb7d3ec-7716-4dc4-b94d-f9ac58f7b27d |
+| `tiger_optimized_gaussians` | 40 | https://github.com/user-attachments/assets/2599859b-ce26-4dcd-a8ac-d0a726ffcaeb |
+| `kitchen_01_bullet_time` | 61 | https://github.com/user-attachments/assets/5f23fbf7-cc48-413b-ad97-917281d6f36b |
 
 </details>
 

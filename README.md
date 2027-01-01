@@ -249,31 +249,31 @@ In `OUTPUT_DIR`, `prediction.mp4` stores the generated video and `run_info.json`
 - **Prompt & seed:** Keep prompts short and literal (or `""`). For minor drift or artifacts, changing `--seed` or adding 1–2 reference/anchor views helps more than editing the prompt.
 - **Fewer bidirectional steps (`--steps`):** Lower `--steps` from `35` to `20`, `15`, or `10` for a **~1.7×–3.3×** speedup without changing other flags (e.g., `bash scripts/run.sh --steps 20 ...`).
 
-<details>
+<details open>
 <summary><strong>Step Comparison: 35 / 20 / 15 / 10 steps across 14 demos (8×H20, default acceleration)</strong></summary>
 
 | Demo | Views | Comparison (`35 / 20 / 15 / 10 steps`) |
 | --- | ---: | --- |
-| `neon_gate_trajectory` | 81 | https://github.com/user-attachments/assets/efa72b4f-16f7-43c7-8358-3c3819db43df |
-| `violet_arcade_trajectory` | 101 | https://github.com/user-attachments/assets/81994d42-3b80-4f7b-99b5-8dd49b716693 |
-| `koi_street_three_routes` | 151 | https://github.com/user-attachments/assets/15478188-23e1-4bd3-8bb4-94b05e6d55ef |
-| `dock_three_routes` | 151 | https://github.com/user-attachments/assets/13ae466c-1403-45a2-99bf-aa2d70c1756d |
-| `garden_trajectory` | 81 | https://github.com/user-attachments/assets/39f445f2-7c7c-4df2-bc04-57d21ebb77b5 |
-| `vase_orbit` | 49 | https://github.com/user-attachments/assets/1cc5e261-f10d-4762-8528-f94455c56eef |
-| `peru_camera_only` | 75 | https://github.com/user-attachments/assets/d04395fa-35c4-4be2-bfd5-bc211ee0f9c9 |
-| `cape_verde_01_camera_only` | 100 | https://github.com/user-attachments/assets/9ea9bee2-d33d-4ad6-9b35-b67021be2e22 |
-| `stromboli_02_camera_only` | 100 | https://github.com/user-attachments/assets/3a77d4d6-a3c8-4356-8648-4f1e5dbf6ef5 |
-| `tiger_colmap_points` | 40 | https://github.com/user-attachments/assets/d7b1f4d2-498d-41b1-94ef-ab1b88e9bf20 |
-| `tiger_vggt_omega_points` | 40 | https://github.com/user-attachments/assets/0cd374de-8f86-49c3-b398-97dc86265c01 |
-| `tiger_splat_anything` | 40 | https://github.com/user-attachments/assets/58387dfa-7509-493d-9fed-7640df6a738e |
-| `tiger_optimized_gaussians` | 40 | https://github.com/user-attachments/assets/d2fb3ff1-b2ae-4d24-ae51-2b0e2ccbc399 |
-| `kitchen_01_bullet_time` | 61 | https://github.com/user-attachments/assets/9c5196fd-ffe0-422a-8733-3258da3e2cab |
+| `neon_gate_trajectory` | 81 | https://github.com/user-attachments/assets/b19daf29-c7f1-4ae0-93f7-9d0023774555 |
+| `violet_arcade_trajectory` | 101 | https://github.com/user-attachments/assets/77fc8567-24e9-4ee3-8c78-fde4f58466d8 |
+| `koi_street_three_routes` | 151 | https://github.com/user-attachments/assets/014280ba-ab37-46a7-9179-5ac5ac788cf8 |
+| `dock_three_routes` | 151 | https://github.com/user-attachments/assets/bb8526c3-9889-4c98-9413-e7240a33c38b |
+| `garden_trajectory` | 81 | https://github.com/user-attachments/assets/b56a7005-28c9-42ac-b8a1-36b18a5651d0 |
+| `vase_orbit` | 49 | https://github.com/user-attachments/assets/dc3db6df-4d29-4bfd-8f34-4766fc20f0b9 |
+| `peru_camera_only` | 75 | https://github.com/user-attachments/assets/cb444fcc-a4a3-4f33-842e-428032a49847 |
+| `cape_verde_01_camera_only` | 100 | https://github.com/user-attachments/assets/379b4cc0-ae16-45d9-965b-33cc78e6c626 |
+| `stromboli_02_camera_only` | 100 | https://github.com/user-attachments/assets/bc9454f4-3d98-4328-9fee-4c27f0c11ae3 |
+| `tiger_colmap_points` | 40 | https://github.com/user-attachments/assets/4c19e636-1a0b-4289-864b-748860a55763 |
+| `tiger_vggt_omega_points` | 40 | https://github.com/user-attachments/assets/f8446df5-52f4-4847-9784-c606a0540298 |
+| `tiger_splat_anything` | 40 | https://github.com/user-attachments/assets/827532ee-35bb-4a59-b9a0-2ed4fa6c765b |
+| `tiger_optimized_gaussians` | 40 | https://github.com/user-attachments/assets/1319b5a2-3a1f-49c3-a885-3387ae78e336 |
+| `kitchen_01_bullet_time` | 61 | https://github.com/user-attachments/assets/ca9efb7c-e2ad-411e-b8b0-aa7821803571 |
 
 </details>
 
 - **Direct sparse-view generation:** With no temporal VAE compression and RankRoPE, put only the target cameras you need in `cameras.npz` (keeping ≥15 total views when possible) to skip transition frames for a **~10×–40×** speedup (combinable with `--steps 20` or `10`).
 
-<details>
+<details open>
 <summary><strong>Sparse-View Comparison: Full Trajectory (35 steps) vs. Direct Sparse Views (35 / 20 / 10 steps, 8×H20)</strong></summary>
 
 Both reference and target counts include `first_frame`.
